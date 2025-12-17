@@ -1,0 +1,51 @@
+{% extends 'api/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header {% if 'LSTM' in title %}bg-warning{% else %}bg-info{% endif %}">
+                <h4>{{ title }} - Stock Price Prediction</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="data" class="form-label">Enter 60 days of stock prices (comma separated)</label>
+                        <textarea class="form-control" name="data" rows="5" required>{{ input_data }}</textarea>
+                    </div>
+                    <button type="button" class="btn btn-secondary mb-3" onclick="generateRandom()">Generate Random
+                        Data</button>
+                    <button type="submit"
+                        class="btn {% if 'LSTM' in title %}btn-warning{% else %}btn-info{% endif %} w-100">Predict</button>
+                </form>
+
+                {% if result %}
+                <div class="mt-4 alert alert-success text-center">
+                    <h3>Predicted Next Price: {{ result }}</h3>
+                </div>
+                {% endif %}
+
+                {% if error %}
+                <div class="mt-4 alert alert-danger">
+                    {{ error }}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function generateRandom() {
+        let data = [];
+        let startPrice = 230.0;
+        for (let i = 0; i < 60; i++) {
+            let change = (Math.random() - 0.5) * 5;
+            startPrice += change;
+            data.push(startPrice.toFixed(2));
+        }
+        document.querySelector('textarea[name="data"]').value = data.join(', ');
+    }
+</script>
+{% endblock %}

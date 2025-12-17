@@ -1,0 +1,20 @@
+{
+  "model_name": "Fruit Freshness Classifier",
+  "version": "1.0",
+  "architecture": "MobileNetV2",
+  "accuracy": "81.82%",
+  "input_size": 224,
+  "classes": [
+    "fresh_peaches",
+    "fresh_pomegranates",
+    "fresh_strawberries",
+    "rotten_peaches",
+    "rotten_pomegranates",
+    "rotten_strawberries"
+  ],
+  "num_classes": 6,
+  "parameters": 3575878,
+  "quantization": "dynamic_range",
+  "model_size_mb": "3.66",
+  "export_date": "2025-10-25"
+}

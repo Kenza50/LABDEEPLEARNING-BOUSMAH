@@ -1,0 +1,37 @@
+{% extends 'api/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h4>Pneumonia Detection (X-Ray)</h4>
+            </div>
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="file" class="form-label">Upload Chest X-Ray</label>
+                        <input type="file" class="form-control" name="file" required>
+                    </div>
+                    <button type="submit" class="btn btn-danger w-100">Predict</button>
+                </form>
+
+                {% if result %}
+                <div
+                    class="mt-4 alert {% if 'PNEUMONIA' in result %}alert-danger{% else %}alert-success{% endif %} text-center">
+                    <h3>Prediction: {{ result }}</h3>
+                    <p>Confidence: {{ confidence }}</p>
+                </div>
+                {% endif %}
+
+                {% if error %}
+                <div class="mt-4 alert alert-danger">
+                    {{ error }}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

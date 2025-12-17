@@ -1,0 +1,12 @@
+streamlit
+fastapi
+uvicorn
+faiss-cpu
+langchain-community
+langchain-core
+langchain-ollama
+sentence-transformers
+pymupdf
+ollama
+python-multipart
+requests

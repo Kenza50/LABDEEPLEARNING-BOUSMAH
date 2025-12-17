@@ -1,0 +1,36 @@
+{% extends 'api/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4>ANN - Fashion MNIST Prediction</h4>
+            </div>
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="file" class="form-label">Upload Image (28x28 grayscale)</label>
+                        <input type="file" class="form-control" name="file" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Predict</button>
+                </form>
+
+                {% if result %}
+                <div class="mt-4 alert alert-success text-center">
+                    <h3>Prediction: {{ result }}</h3>
+                    <p>Confidence: {{ confidence }}</p>
+                </div>
+                {% endif %}
+
+                {% if error %}
+                <div class="mt-4 alert alert-danger">
+                    {{ error }}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

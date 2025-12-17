@@ -1,0 +1,103 @@
+
+# Python Virtual Environment
+Lib/
+Scripts/
+Include/
+share/
+etc/
+pyvenv.cfg
+.venv/
+venv/
+env/
+ENV/
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+
+# Distribution / Packaging
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Environments
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDE Settings
+.vscode/
+.idea/
+*.swp
+
+# OS specific files
+.DS_Store
+Thumbs.db
+
+# Project Specific - Generated Data / Vector Stores
+**/chroma_db/
+**/vector_db/
+**/faiss_index/
+
+# Logs
+*.log
+
+# Models & Checkpoints
+*.h5
+*.pth
+*.pt
+*.onnx
+*.tflite
+*.keras
+*.pkl
+*.bin
+*.model
+*.weights
+*.ckpt
+*.safetensors
+*.gguf
+
+# Images & Dataset Media
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.bmp
+*.tiff
+*.webp
+*.svg
